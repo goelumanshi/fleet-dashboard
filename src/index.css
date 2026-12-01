@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+    @apply bg-[#F8FAFC] text-slate-900 antialiased;
+    letter-spacing: -0.012em;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Tabular figures for financial numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Enterprise Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* 3D Perspective Utilities for Corporate Card */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Tasteful Enterprise Animations */
+
+/* Smooth Tab Transition */
+@keyframes tabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-tab-enter {
+  animation: tabEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle Shimmer for progress and loads */
+@keyframes enterpriseShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.animate-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: enterpriseShimmer 2.2s infinite;
+}
+
+/* Live Telemetry Beacon Ring */
+@keyframes telemetryBeacon {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  70% { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.animate-beacon-ring {
+  animation: telemetryBeacon 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Highway Corridor Route Marching Stroke */
+@keyframes routeFlow {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+.animate-route-flow {
+  stroke-dasharray: 6 4;
+  animation: routeFlow 1.8s linear infinite;
+}
+
+/* Financial Trajectory Chart Stroke Draw */
+@keyframes chartDraw {
+  to { stroke-dashoffset: 0; }
+}
+.animate-draw-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: chartDraw 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Card Hologram Subtle Foil */
+@keyframes cardHolo {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.35; }
+}
+.animate-hologram {
+  background: linear-gradient(135deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 70%);
+  animation: cardHolo 4s ease-in-out infinite;
+}
+
+/* Subtle Card Elevation */
+.hover-lift {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+}
+
+/* Tactile Button Press */
+.btn-tactile {
+  transition: transform 0.1s ease, filter 0.1s ease;
+}
+.btn-tactile:active {
+  transform: scale(0.98);
+}
+
+/* Staggered Row Reveal */
+@keyframes rowFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-row-enter {
+  animation: rowFadeIn 0.25s ease-out forwards;
+}
+
+/* ISO/IEC 7810 ID-1 Credit Card Aspect Ratio (85.60 mm x 53.98 mm = 1.58577) */
+.aspect-card {
+  aspect-ratio: 85.6 / 53.98;
+}
+
+/* Luxury EMV Chip Glint */
+@keyframes chipGlint {
+  0%, 100% { transform: translateX(-180%) skewX(-20deg); opacity: 0; }
+  25% { opacity: 0.9; }
+  45% { transform: translateX(250%) skewX(-20deg); opacity: 0; }
+}
+.animate-chip-glint {
+  position: relative;
+  overflow: hidden;
+}
+.animate-chip-glint::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%; width: 200%; height: 200%;
+  background: linear-gradient(90deg, transparent 20%, rgba(255, 255, 255, 0.85) 50%, transparent 80%);
+  animation: chipGlint 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* Contactless Wave Expansion */
+@keyframes nfcPulse {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  60% { transform: scale(1.7); opacity: 0.15; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.animate-nfc-pulse {
+  animation: nfcPulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Holographic Rainbow Foil Reflection */
+@keyframes rainbowSheen {
+  0% { background-position: 0% 50%; opacity: 0.12; }
+  50% { background-position: 100% 50%; opacity: 0.24; }
+  100% { background-position: 0% 50%; opacity: 0.12; }
+}
+.animate-rainbow-foil {
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(255, 120, 120, 0.2) 28%,
+    rgba(255, 220, 100, 0.25) 38%,
+    rgba(100, 255, 200, 0.22) 48%,
+    rgba(100, 180, 255, 0.25) 58%,
+    rgba(220, 120, 255, 0.2) 68%,
+    transparent 85%
+  );
+  background-size: 240% 240%;
+  animation: rainbowSheen 6s ease infinite;
+}
